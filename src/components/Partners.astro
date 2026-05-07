@@ -1,0 +1,72 @@
+---
+const partners = [
+  'Razorpay', 'Envato', 'GoDaddy', 'PayPal',
+  'Tawk.to', 'Yoast SEO', 'Zoom', 'cPanel', 'Google'
+];
+---
+
+<section class="partners">
+  <div class="container">
+    <p class="partners-label">Trusted Technologies & Partners</p>
+    <div class="partners-track">
+      <div class="partners-list">
+        {partners.map(p => (
+          <div class="partner-item">{p}</div>
+        ))}
+        {partners.map(p => (
+          <div class="partner-item">{p}</div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partners {
+    background: var(--dark);
+    padding: 48px 0;
+    overflow: hidden;
+  }
+
+  .partners-label {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 28px;
+  }
+
+  .partners-track {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 15%, black 85%, transparent);
+  }
+
+  .partners-list {
+    display: flex;
+    gap: 0;
+    animation: scroll 22s linear infinite;
+    width: max-content;
+  }
+
+  .partner-item {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.45);
+    padding: 0 40px;
+    white-space: nowrap;
+    transition: color 0.2s;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .partner-item:hover {
+    color: var(--brand);
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
